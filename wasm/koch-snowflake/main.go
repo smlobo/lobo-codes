@@ -5,6 +5,7 @@ package main
 import (
 	"fmt"
 	"koch-snowflake/internal"
+	"math/rand"
 	"syscall/js"
 	"time"
 
@@ -33,6 +34,9 @@ func main() {
 	fmt.Printf("windowWidth: %d, windowHeight: %d, dimension: %d\n", windowWidth, windowHeight, dimension)
 
 	ticker := time.NewTicker(time.Second)
+
+	seed := rand.NewSource(time.Now().UnixNano())
+	internal.Random = rand.New(seed)
 
 	go func() {
 		// Step 0 -> 4, then back to 0 (0 == triangle)

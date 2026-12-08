@@ -104,7 +104,7 @@ void EdgeWeightedGraph::removeVertex(unsigned id) {
     std::cout << "Affected vertexes: " << affectedVertexes.size() << std::endl;
     // Create edges for a complete graph
     std::vector<Edge> completeEdges;
-    for (std::vector<int>::size_type i = 0; i < affectedVertexes.size() - 1; i++) {
+    for (std::vector<int>::size_type i = 0; i + 1 < affectedVertexes.size(); i++) {
         for (std::vector<int>::size_type j = i + 1; j < affectedVertexes.size(); j++) {
             Vertex *v1 = affectedVertexes[i];
             Vertex *v2 = affectedVertexes[j];

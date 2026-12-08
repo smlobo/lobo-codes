@@ -51,6 +51,10 @@ double Ball::timeToHit(const Ball *that) const {
         return std::numeric_limits<double>::infinity();
     }
 
+    // Identical velocities
+    if (dvdv == 0.0) {
+        return std::numeric_limits<double>::infinity();
+    }
     double rv = -(dvdr + std::sqrt(d)) / dvdv;
     // std::cout << *this << " <-> " << *that << " = " << std::fixed << std::setprecision(2) << rv << std::endl;
     assert (rv >= 0.0);

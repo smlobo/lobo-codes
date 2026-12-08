@@ -16,7 +16,7 @@ bool SaturationDegree::operator<(const SaturationDegree& other) const {
     return vertex->id < other.vertex->id;
 }
 
-void EdgeWeightedGraph::color() const {
+void EdgeWeightedGraph::color() {
     std::priority_queue<SaturationDegree> dSaturPQ;
 
     // Reset colors and populate the PQ

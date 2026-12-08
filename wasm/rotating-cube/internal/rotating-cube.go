@@ -110,7 +110,9 @@ func getFaceFynePositions(vertices [4]*coordinates3D) [4]fyne.Position {
 
 func DrawCube(fContainer *fyne.Container) {
 	// 0 Rotation angle
-	if Rotation.x < delta && Rotation.y < delta && Rotation.z < delta {
+	if math.Abs(float64(Rotation.x)) < delta &&
+		math.Abs(float64(Rotation.y)) < delta &&
+		math.Abs(float64(Rotation.z)) < delta {
 		return
 	}
 

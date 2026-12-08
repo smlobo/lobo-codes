@@ -36,10 +36,15 @@ void predict(Context *ctx, Ball *a) {
     // std::cout << "predict : " << *a << std::endl;
     for (Ball *ball : ctx->balls) {
         double dt = a->timeToHit(ball);
-        ctx->events.emplace(ctx->time + dt, a, ball);
+        if (std::isfinite(dt))
+            ctx->events.emplace(ctx->time + dt, a, ball);
     }
-    ctx->events.emplace(ctx->time + a->timeToHitVertical(), a, nullptr);
-    ctx->events.emplace(ctx->time + a->timeToHitHorizontal(), nullptr, a);
+    double dtV = a->timeToHitVertical();
+    if (std::isfinite(dtV))
+        ctx->events.emplace(ctx->time + dtV, a, nullptr);
+    double dtH = a->timeToHitHorizontal();
+    if (std::isfinite(dtH))
+        ctx->events.emplace(ctx->time + dtH, nullptr, a);
 }
 
 void CollisionSystemInit(Context &ctx) {
@@ -76,7 +81,13 @@ void CollisionSystemAdd(Context *ctx) {
 }
 
 void CollisionSystemSubtract(Context *ctx) {
-    // Remove the first ball
+    // Empty
+    if (ctx->balls.empty()) {
+        return;
+    }
+
+    // Delete & remove the first ball
+    delete ctx->balls.front();
     ctx->balls.pop_front();
 
     // Clear events

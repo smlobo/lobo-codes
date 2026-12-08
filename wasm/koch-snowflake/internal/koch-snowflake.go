@@ -1,22 +1,22 @@
 package internal
 
 import (
-	"fyne.io/fyne/v2"
-	"fyne.io/fyne/v2/canvas"
 	"image/color"
 	"math"
 	"math/rand"
-	"time"
+
+	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/canvas"
 )
+
+var Random *rand.Rand
 
 func randomColor() color.Color {
 	const maxRGB = 256
-	seed := rand.NewSource(time.Now().UnixNano())
-	random := rand.New(seed)
 	hColor := color.RGBA{
-		R: uint8(random.Intn(maxRGB)),
-		G: uint8(random.Intn(maxRGB)),
-		B: uint8(random.Intn(maxRGB)),
+		R: uint8(Random.Intn(maxRGB)),
+		G: uint8(Random.Intn(maxRGB)),
+		B: uint8(Random.Intn(maxRGB)),
 		A: maxRGB - 1,
 	}
 	return hColor

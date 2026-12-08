@@ -11,6 +11,8 @@
 
 constexpr unsigned SLEEP_DEFAULT = 100;
 constexpr unsigned SLEEP_DELTA = 5;
+constexpr unsigned SLEEP_MIN = SLEEP_DELTA;
+constexpr unsigned SLEEP_MAX = 250;
 
 void process_input(Context *ctx) {
     SDL_Event event;
@@ -21,9 +23,9 @@ void process_input(Context *ctx) {
             event.type == SDL_FINGERUP || event.type == SDL_FINGERMOTION) {
             ctx->paused = !ctx->paused;
             std::cout << std::boolalpha << "Paused: " << ctx->paused << "\n";
-        } else if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_LEFT) {
+        } else if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_LEFT && ctx->sleep < SLEEP_MAX) {
             ctx->sleep += SLEEP_DELTA;
-        } else if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_RIGHT) {
+        } else if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_RIGHT && ctx->sleep > SLEEP_MIN) {
             ctx->sleep -= SLEEP_DELTA;
         } else if (event.type == SDL_KEYDOWN &&
             (event.key.keysym.sym == SDLK_PLUS || event.key.keysym.sym == SDLK_EQUALS ||

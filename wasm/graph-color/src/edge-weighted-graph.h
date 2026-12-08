@@ -21,7 +21,7 @@ public:
     explicit EdgeWeightedGraph(unsigned nVertices, Context& context);
     void update(Context* context);
     void removeVertex(unsigned id);
-    void color() const;
+    void color();
     void render(Context* ctx);
 };
 

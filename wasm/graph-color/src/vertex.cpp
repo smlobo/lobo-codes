@@ -61,7 +61,8 @@ SDL_Color Vertex::drawColor() const {
             sdlColor = SDL_Color{255, 255, 50, SDL_ALPHA_OPAQUE};
             break;
         default:
-            assert(false);
+            // Default grey 5th color
+            sdlColor = SDL_Color{100, 100, 100, SDL_ALPHA_OPAQUE};
     }
     return sdlColor;
 }

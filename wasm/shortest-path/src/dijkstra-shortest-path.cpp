@@ -24,7 +24,8 @@ DijkstraShortestPath::DijkstraShortestPath(EdgeWeightedDigraph *g) : g(g) {
 
     std::cout << "EdgeTo: ";
     for (unsigned i = 0; i < edgeTo.size(); i++) {
-        std::cout << "[" << edgeTo[i]->from->id << " -> " << i << "]; " ;
+        if (edgeTo[i] != nullptr)
+            std::cout << "[" << edgeTo[i]->from->id << " -> " << i << "]; " ;
     }
     std::cout << "\n";
     // std::cout << "DistTo:\n";

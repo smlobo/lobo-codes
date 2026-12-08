@@ -17,7 +17,7 @@ import (
 func main() {
 	a := app.New()
 	a.Settings().SetTheme(theme.LightTheme())
-	w := a.NewWindow("Directed Graph Reachability")
+	w := a.NewWindow("Directed Graph Cycle")
 
 	fContainer := container.NewWithoutLayout()
 

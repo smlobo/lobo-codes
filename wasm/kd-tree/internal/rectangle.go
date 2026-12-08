@@ -26,7 +26,7 @@ func (r *Rectangle) distanceSquaredNearest(p *Point) float32 {
 		dx = float32(math.Min(dxLeft, dxRight))
 	}
 	if p.y >= r.topLeft.y && p.y <= r.bottomRight.y {
-		dx = 0.0
+		dy = 0.0
 	} else {
 		dyLeft := math.Abs(float64(p.y - r.topLeft.y))
 		dyRight := math.Abs(float64(p.y - r.bottomRight.y))

@@ -11,6 +11,11 @@
 #include "edge-weighted-graph.h"
 
 PrimsMinimumSpanningTree::PrimsMinimumSpanningTree(const EdgeWeightedGraph& g) {
+    // Empty graph
+    if (g.vertices.empty()) {
+        return;
+    }
+
     // A MinPQ by edge weight
     std::priority_queue<const Edge*, std::vector<const Edge*>, ReverseEdgeWeightComparator> minEdgePQ;
 
